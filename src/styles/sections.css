@@ -33,8 +33,11 @@
   border: 2px solid var(--accent);
 }
 
-.hero-frame::before { top: 0; left: 0; border-right: none; border-bottom: none; }
-.hero-frame::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+/* Corners sit outside the content box so the text keeps its alignment */
+.hero-frame { --corner-out: 30px; }
+@media (max-width: 1200px) { .hero-frame { --corner-out: 16px; } }
+.hero-frame::before { top: calc(var(--corner-out) * -1); left: calc(var(--corner-out) * -1); border-right: none; border-bottom: none; }
+.hero-frame::after { bottom: calc(var(--corner-out) * -1); right: calc(var(--corner-out) * -1); border-left: none; border-top: none; }
 
 .hero h1 {
   font-size: calc(clamp(40px, 6vw, 68px) - 1pt);

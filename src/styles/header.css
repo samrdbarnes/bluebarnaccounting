@@ -63,9 +63,19 @@ header.site-header {
 
 @media (min-width: 900px) {
   .primary-nav { display: block; }
-  .nav-cta-group { display: flex; align-items: flex-end; gap: 6px; }
+  .nav-cta-group { display: block; position: relative; margin-right: 22px; }
   .nav-cta { display: inline-flex; height: 40px; padding: 0 22px; }
-  .nav-star { width: 22px; height: 24px; flex-shrink: 0; }
+  /* Sits on the header's bottom border, hangs below it, and tucks over the button's lower-right corner */
+  .nav-star {
+    position: absolute;
+    left: calc(100% - 24px);
+    bottom: -38px;
+    width: 44px;
+    height: 47px;
+    z-index: 2;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+  }
   .nav-burger { display: none; }
 }
 

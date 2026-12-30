@@ -43,7 +43,7 @@ export default function Header() {
           <Button href="#contact" className="nav-cta" onClick={open}>
             Get in Touch
           </Button>
-          <StarMark className="nav-star" />
+          <StarMark className="nav-star" core="var(--slate)" />
         </div>
 
         <button
